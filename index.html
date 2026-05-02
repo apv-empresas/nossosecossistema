@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>danos.burger | Links</title>
+    <link rel="icon" href="logo.png" type="image/png">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-green: #00ff88;
+            --bg-dark: #000000;
+            --card-bg: #111111;
+            --text-white: #FFFFFF;
+            --text-gray: #B3B3B3;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding-bottom: 80px; 
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
+        }
+
+        .profile-img {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid var(--text-white);
+            padding: 3px;
+            background: var(--bg-dark);
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+            transition: transform 0.5s ease;
+            object-fit: cover;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .description {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+
+        /* VIDEO SECTION */
+        .featured-video {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.15);
+        }
+
+        .video-aspect {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+        }
+
+        .video-aspect iframe {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: none;
+        }
+
+        /* SECTIONS */
+        .section-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-white);
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            background: var(--glass-border);
+            flex-grow: 1;
+        }
+
+        /* SOCIAL GRID */
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .social-item {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 15px 5px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .social-item:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .social-item svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .social-item span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* LINKS LIST */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .link-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 10px 20px 10px 10px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.1);
+        }
+
+        .link-card:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 255, 136, 0.4);
+        }
+
+        .link-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Miniaturas Circulares */
+        .btn-thumb {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid var(--text-gray);
+            flex-shrink: 0;
+            background: var(--bg-dark);
+        }
+
+        .btn-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .link-text {
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        /* BOTÃO FLUTUANTE DE COMPARTILHAR */
+        .share-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: var(--text-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 255, 136, 0.5);
+            cursor: pointer;
+            z-index: 999;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .share-btn:hover {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--neon-green);
+        }
+
+        .share-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--bg-dark);
+        }
+
+        /* FOOTER COMPACTO */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Animação */
+        .animate {
+            animation: fadeIn 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header class="header animate" style="opacity: 1;">
+            <img src="logo.png" alt="danos.burger" class="profile-img">
+            <h1>DANOS.BURGER</h1>
+            <p class="description">Conteúdos e produtos de alta qualidade para você.</p>
+        </header>
+
+        <div class="featured-video animate" style="animation-delay: 0.1s; opacity: 1;">
+            <div class="video-aspect">
+                <iframe src="https://www.youtube.com/embed/ABv9RtwyuZw" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <h2 class="section-title animate" style="animation-delay: 0.2s; opacity: 1;">Conecte-se</h2>
+        <div class="social-grid animate" style="animation-delay: 0.3s; opacity: 1;">
+            <a href="https://www.facebook.com/profile.php?id=61583493386327" class="social-item">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                <span>FB</span>
+            </a>
+            <a href="https://www.instagram.com/paiiseoficial/" class="social-item">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.584-.012-4.849-.07c-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849s.012-3.584.07-4.849c.149-3.249 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                <span>IG</span>
+            </a>
+            <a href="https://www.tiktok.com/@paiise_oficial" class="social-item">
+                <svg viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-4.17.07-8.33.07-12.5z"/></svg>
+                <span>TK</span>
+            </a>
+            <a href="https://www.youtube.com/@PAIISEOFICIAL" class="social-item">
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                <span>YT</span>
+            </a>
+        </div>
+
+        <h2 class="section-title animate" style="animation-delay: 0.4s; opacity: 1;">Destaques</h2>
+        <div class="links-list animate" style="animation-delay: 0.5s; opacity: 1;">
+            <a href="https://apppaiise.github.io/Clique-e-assista-agora/" target="_blank" class="link-card">
+                <div class="link-content">
+                    <div class="btn-thumb"><img src="logo.png" alt="Logo"></div>
+                    <span class="link-text">Cardápio Completo</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://apppaiise.github.io/demonstracao/" target="_blank" class="link-card">
+                <div class="link-content">
+                    <div class="btn-thumb"><img src="logo.png" alt="Demo"></div>
+                    <span class="link-text">Faça sua Reserva</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <h2 class="section-title animate" style="animation-delay: 0.6s; opacity: 1;">Links Importantes</h2>
+        <div class="links-list animate" style="animation-delay: 0.7s; opacity: 1;">
+            <a href="https://mercadolivre.com/sec/2rTtXGh" target="_blank" class="link-card">
+                <div class="link-content">
+                    <div class="btn-thumb"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRI12A8BlusNuE4NUcATCpBryKQM_0QIPXG3g&s" alt="Nutra"></div>
+                    <span class="link-text">Promoções do Dia</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://reserva.ink/pause" target="_blank" class="link-card">
+                <div class="link-content">
+                    <div class="btn-thumb"><img src="https://gcp-images.majestic.ink.rsvcloud.com/images/product_v2/main_image/46a345e3664e4a98bb1e378d3ddb7c2b.webp" alt="Reserva"></div>
+                    <span class="link-text">Localização e Unidades</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="https://apppaiise.github.io/PS2/" target="_blank" class="link-card">
+                <div class="link-content">
+                    <div class="btn-thumb"><img src="data:image/jpeg;base64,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" alt="PS2"></div>
+                    <span class="link-text">Fale no WhatsApp</span>
+                </div>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+        </div>
+
+        <footer class="animate" style="animation-delay: 0.9s; opacity: 1;">
+            <div class="footer-logo">DANOS.BURGER</div>
+            <p class="copyright">© 2026 Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <button class="share-btn" onclick="shareSite()" aria-label="Compartilhar">
+        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+    </button>
+
+    <script>
+        // Função de Compartilhamento Dinâmica
+        async function shareSite() {
+            const shareData = {
+                title: 'DANOS.BURGER',
+                text: 'Acesse os links oficiais da DANOS.BURGER!',
+                url: window.location.href
+            };
+
+            try {
+                if (navigator.share) {
+                    await navigator.share(shareData);
+                } else {
+                    await navigator.clipboard.writeText(window.location.href);
+                    alert("Link copiado com sucesso!");
+                }
+            } catch (err) {
+                console.log("Erro:", err);
+            }
+        }
+
+        // Observer para disparar animações ao rolar
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.animate').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
